@@ -1,0 +1,1 @@
+This page introduces how to write general SSL programs. There are examples and explanations to get started with SSL, and some brief notes for those familiar with GLSL. Many of the advanced shader effects found for GLSL can be translated to SSL without too much difficulty.
