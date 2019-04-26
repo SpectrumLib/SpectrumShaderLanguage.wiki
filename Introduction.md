@@ -19,8 +19,10 @@ For those familiar with GLSL, here are the major changes you will need to be awa
   * No storage buffers for general type access (this is a planned feature)
   * No custom `struct` types (unsure about if we will implement this)
   * No multi-sample textures or images (for now)
+* No tessellation or geometry stages (planned)
 
 Note that, particularly for these early versions, SSL will not be a replacement for all GLSL. Those familiar with GLSL may find a few limitations that prevent them from implementing more advanced shader techniques. We are always open to feature suggestions, but one should keep in mind that SSL is designed to be simpler than GLSL and will stay that way, even if it sacrifices advanced features. However, SSL should suffice for most scenarios that GLSL already covers, including deferred shading and the like.
 
 ## SSL Introduction
 
+Like other programmable graphics pipelines, SSL has the concepts of inputs, outputs, and internal values, as well as multiple shader stages that manipulate the graphics data in specific ways.
