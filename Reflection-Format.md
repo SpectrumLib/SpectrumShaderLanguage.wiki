@@ -1,6 +1,6 @@
 This page documents the binary reflection file format for the most current version of the tool. The file is encoded in little-endian format, but this does not matter (yet), as there are no components in the binary format that are larger than a byte.
 
-The binary format is very space efficient, representing all values as single bytes, and including only enough information to accurately reconstruct the shader layout and information. The code used to write the reflection information is found in [ReflectionWriter.cs](), and the reference implementation in C# for loading reflection info from a binary file is found in [ReflectionReader.cs]().
+The binary format is very space efficient, representing all values as single bytes, and including only enough information to accurately (and quickly) reconstruct shader data. The code used to write the reflection information is found in [ReflectionWriter.cs](https://github.com/SpectrumLib/SpectrumShaderLanguage/blob/master/Reflection/ReflectionWriter.cs), and the reference implementation in C# for loading reflection info from a binary file is found in [ReflectionReader.cs](https://github.com/SpectrumLib/SpectrumShaderLanguage/blob/master/Reflection/ReflectionReader.cs).
 
 ***Note:*** All strings in this format are encoded as an 8-bit integer length, followed by that many bytes of ASCII-encoded characters. All values are unsigned integers, unless otherwise stated.
 
@@ -25,13 +25,15 @@ This is the overall shader information. Currently it only has one entry.
 
 ### Uniforms
 
-These are the shader uniforms. Members inside uniform blocks are all listed independently. The blocks they belong to can be reconstructed using their binding location and type (all value types will be inside of blocks).
+These are the shader uniforms. Members inside uniform blocks are all listed independently. The blocks they belong to can be reconstructed using their binding location and type (all value types will be inside of blocks). The uniform entries are sorted first by their binding location, and then by their offset.
 
 | Start Byte | Size | Description |
 |:-:|:-:|---|
 | 0 | 1 | The number of uniforms in the shader. |
 | 1 | 1 | If the uniforms are contiguous (`0x01` = true, `0x00` = false). |
-| 2 | ... | The uniform entries, described below. |
+| 2 | 1 | The number of uniform blocks in the shader. |
+| 3 | n | A list of the binding locations for each block in the shader. |
+| +1 | ... | The uniform entries, described below. |
 
 The format of each uniform entry is:
 
@@ -42,7 +44,7 @@ The format of each uniform entry is:
 | +2 | 1 | The size of the uniform array. If the uniform is not an array, this will be `0x00`. |
 | +3 | 1 | Extra type info. For subpass inputs, this is the input attachment index. For storage images, this is the texel format (these values found [here](https://github.com/SpectrumLib/SpectrumShaderLanguage/blob/master/Reflection/ImageFormat.cs)). If there is no extra info, this will be `0xFF`. |
 | +4 | 1 | The binding location of the uniform. This is also the block index for value types. |
-| +5 | 1 | The index of the uniform into its block. If this uniform is not in a block, this will be `0xFF`. Note that this is not the offset of the uniform (in bytes), that must be calculated. |
+| +5 | 1 | The index of the uniform into its block. If this uniform is not in a block, this will be `0x00`. Note that this is not the offset of the uniform (in bytes). That must be calculated. |
 
 ### Attributes
 
@@ -61,7 +63,6 @@ The format of each attribute entry is:
 | n+1 | 1 | The type of the attribute. |
 | +2 | 1 | The size of the attribute array. If the attribute is not an array, this will be `0x00`. |
 | +3 | 1 | The binding location of the attribute. |
-| +4 | 1 | The number of binding slots this attribute takes up. |
 
 ### Outputs
 
