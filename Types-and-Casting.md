@@ -30,6 +30,15 @@ The full set of vector types is:
 * `uvec2`/`uvec3`/`uvec4` - A vector where the components are unsigned integers.
 * `vec2`/`vec3`/`vec4` - A vector where the components are single-precision floating points (note that this is the only vector type without a prefix).
 
+Vectors can be accessed using array indexers, such as `vec2 v; v[0] = 4.0;`. The indexer selects the component of the vector to access, and must be in the range of the number of components in the vector.
+
+Additionally, vectors can be accessed using swizzles. Swizzles are single characters that map to one of the vector components. The valid swizzles are `xyzw` (position), `rgba` (color), and `stpq` (texture coordinates). There can be between 1 and 4 swizzle characters, but they all must be from the same set. The number of characters present gives the number of components in the resulting type. They can also be reordered or even repeated.
+
+Examples: 
+
+* `vec4 v; vec3 v2 = v.xyz;` - the vector `v2` contains the first three components of `v`
+* `vec4 v; vec2 v2 = v.wz;` - the vector `v2` contains the last two components of `v`, but in reverse order
+
 #### Matrix Types
 
 Matrix types are collections of scalars into a two-dimensional grid. They are probably the most useful mathematical structure in computer science (and other fields, such as physics), but are a bit complex to describe in detail here. They are most often used to describe spatial transformations that can be applied to vectors to manipulate them.
@@ -39,6 +48,8 @@ Unlike GLSL, SSL only supports square vectors (for now). Their "size" refers to 
 * `mat2` - A 2x2 matrix, with 4 total components.
 * `mat3` - A 3x3 matrix, with 9 total components.
 * `mat4` - A 4x4 matrix, with 16 total components.
+
+Individual components of matrices can be accessed using the mutli-dimensional array indexer `[x, y]`. For matrices, the x gives the column number, and y gives the row number.
 
 ## Handle (Opaque) Types
 
