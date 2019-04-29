@@ -20,3 +20,4 @@ This wiki is used to document information about the library, compiler tool, gene
 ## Developer Info
 
 * [[Compiler Overview]]
+* [[Features]]
