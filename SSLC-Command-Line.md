@@ -20,11 +20,11 @@ By default, all output files go into the same directory as the input file, with 
 * `.refl` - The reflection info (both text and binary formats)
 * `.vert`, `.tesc`, ... - The generated GLSL sources for each of the stages
 
-The reflection file will have different formats based on the type of reflection requested. If the text reflection is used, then the file will be a simply ASCII-encoded text file with human-readable lines. If the binary reflection is used, then the file will be a little-endian encoded binary file, the format of which can be found on the [[Reflection Format]] page.
+The reflection file will have different formats based on the type of reflection requested. If the text reflection is used, then the file will be a simple ASCII-encoded text file with human-readable lines. If the binary reflection is used, then the file will be a little-endian encoded binary file, the format of which can be found on the [[Reflection Format]] page.
 
 The generated GLSL will be ASCII-encoded text. The generated GLSL is somewhat clean and understandable, but certainly not optimized (which is why the optimization step for the SPIR-V is important).
 
-The output SPIR-V file will be raw SPIR-V bytecode. It can be loaded directly, and does not require any special transformations before being fed directly to the Vulkan API.
+The output SPIR-V file will be raw SPIR-V bytecode. It can be loaded directly, and does not require any special transformations before being fed directly to the Vulkan API. **Important**: When specifying the entry points for the bytecode, use the stage short name, followed by `_main` (e.g. `vert_main`, `frag_main`, ect...).
 
 ## Arguments
 
