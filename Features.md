@@ -21,7 +21,6 @@ This page is a list of features that are already implemented in SSL, and a very 
 The features in this list are ordered *very* roughly by their importance and how soon we want to implement them, with the most important at the top. These are the features that have been accepted by the SSL developers are being in line with the goal of simplicity and worth implementing. Please do not edit this page to add your own ideas or wants.
 
 * Better compiler error messages (the parsing errors from Antlr can be very cryptic)
-* Access to matrix members (consecutive array indices are not currently supported)
 * Even more built-in functions (pick and choose as we go)
 * Other sizes of integer types (8-, 16-, and 64-, but not sure which ones yet)
 * 64-bit floating point type (`double`)
