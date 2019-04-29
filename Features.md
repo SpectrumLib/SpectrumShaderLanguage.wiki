@@ -24,6 +24,7 @@ The features in this list are ordered *very* roughly by their importance and how
 * Other sizes of integer types (8-, 16-, and 64-, but not sure which ones yet)
 * 64-bit floating point type (`double`)
 * Corresponding vector types for the planned types above (and matrices for doubles?)
+* Specialization constants
 * Compound types (`struct`s)
 * Storage buffers (accessing compound structured data as a typed buffer/array)
 * Multi-sampled texture/image types
