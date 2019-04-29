@@ -14,6 +14,7 @@ This wiki is used to document information about the library, compiler tool, gene
 ## Writing SSL
 
 * [[SSL Overview]]
+* [[Types and Casting]]
 * [[Builtin Variables]]
 * [[Builtin Functions]]
 
