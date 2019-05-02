@@ -73,10 +73,26 @@ These are the outputs from the fragment shader - the images that are bound to th
 | 0 | 1 | The number of outputs in the shader. |
 | 2 | ... | The output entries, described below. |
 
-
 The format of each output entry is:
 
 | Start Byte | Size | Description |
 |:-:|:-:|---|
 | 0 | n | The name of the output as a string. |
 | n+1 | 1 | The type of the attribute. |
+
+### Specialization Constants
+
+These are the specialization constants in the program. These are constant values that can be specified when a shader program is created at runtime.
+
+| Start Byte | Size | Description |
+|:-:|:-:|---|
+| 0 | 1 | The number of specialization constants in the shader. |
+| 2 | ... | The spec constant entries, described below. |
+
+The format of each spec constant entry is:
+
+| Start Byte | Size | Description |
+|:-:|:-:|---|
+| 0 | n | The name of the spec constant as a string. |
+| n+1 | 1 | The type of the spec constant. |
+| +2 | 1 | The constant index of the spec constant. |
