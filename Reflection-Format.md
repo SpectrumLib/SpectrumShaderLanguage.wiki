@@ -53,7 +53,7 @@ These are the input vertex attributes used to pass data into the shader.
 | Start Byte | Size | Description |
 |:-:|:-:|---|
 | 0 | 1 | The number of attributes in the shader. |
-| 2 | ... | The attribute entries, described below. |
+| 1 | ... | The attribute entries, described below. |
 
 The format of each attribute entry is:
 
@@ -71,7 +71,7 @@ These are the outputs from the fragment shader - the images that are bound to th
 | Start Byte | Size | Description |
 |:-:|:-:|---|
 | 0 | 1 | The number of outputs in the shader. |
-| 2 | ... | The output entries, described below. |
+| 1 | ... | The output entries, described below. |
 
 The format of each output entry is:
 
@@ -87,7 +87,7 @@ These are the specialization constants in the program. These are constant values
 | Start Byte | Size | Description |
 |:-:|:-:|---|
 | 0 | 1 | The number of specialization constants in the shader. |
-| 2 | ... | The spec constant entries, described below. |
+| 1 | ... | The spec constant entries, described below. |
 
 The format of each spec constant entry is:
 
