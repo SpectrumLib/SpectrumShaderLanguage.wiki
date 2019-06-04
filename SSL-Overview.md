@@ -143,3 +143,48 @@ A few examples:
 * `int get_five() { return 5; }` - A function that literally just returns the signed integer value 5.
 * `void set_five(out int value) { value = 5; }` - Similar to above, but sets the reference passed to a value of 5 instead of returning the value.
 * `float _dot(vec2 v1, vec2 v2) { return v1.x * v2.x + v1.y * v2.y; }` - A re-implementation of the built-in `dot` function for 2-component floating point vectors. Note that the function name is "_dot", as to not overlap with the built-in function.
+
+## Stage Functions
+***TODO***
+
+# Example
+Below is an example of a simple shader that textures and colors vertices with a global ambient light, after multiplying them by matrices to transform the vertex in the world and clip space.
+
+```
+version 0.1.0;
+
+uniform(0) block {
+    mat4 uMVP;
+    vec3 uAmbientColor;
+};
+uniform(1) tex2D uTexture;
+
+attributes {
+    vec3 inPosition;
+    vec3 inColor;
+    vec2 inTexCoord;
+};
+
+outputs {
+    vec4 outColor;
+};
+
+internals {
+    vec3 vfColor;
+    vec2 vfUV;
+};
+
+@vert
+{
+    $Position = uMVP * vec4(inPosition, 1.0);
+    vfColor = inColor;
+    vfUV = inTexCoord;
+}
+
+@frag
+{
+    vec4 color_mod = vec4(uAmbientColor * vfColor, 1);
+    vec4 color_tex = texture(uTexture, vfUV);
+    outColor = color_tex * color_mod;
+}
+```
