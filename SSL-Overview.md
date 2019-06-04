@@ -65,7 +65,7 @@ uniform(0) block
 
 The above declares a uniform block that contains a float called "time" at offset 0, a 4x4 matrix called "mvp" at offset 4, and a vec3 called "light" at offset 68. It has the uniform binding location 0.
 
-### Handle Type Uniforms
+#### Handle Type Uniforms
 Handle type uniforms must be declared by themselves, and each given a unique uniform location. They cannot be arrays. They are declared as such:
 
 ```
@@ -75,3 +75,52 @@ uniform(3) subpassInput<0> spinput;
 ```
 
 The above declares three handle type uniforms: a 2D texture called "texture", an `f4` 2D storage image called "image", and a subpass input called "spinput". Because their uniform binding locations don't include zero, they could be used with the uniform block example given above with no issues.
+
+### Vertex Attributes
+Vertex attributes are the per-vertex (or per-instance, for instanced rendering) data that is fed in using one or multiple vertex buffers. They must be value types, and can be arrays. They binding locations are consecutive in the order given, and follow GLSL packing rules (i.e. each array element gets its own binding slot, ect...). There is a limited number of attribute slots available. Attributes are declared as:
+
+```
+attributes
+{
+    vec3 inPos;
+    vec3 inColor;
+    vec2 inTexCoord[2];
+};
+```
+
+In the above example, there are three vertex attributes:
+
+* A vec3 called "inPos", which will get binding slot 0
+* A vec3 called "inColor", which will get binding slot 1
+* A vec2 array of size 2 called "inTexCoord", which will get binding slots 2 and 3
+
+There must be an attributes block present in the program, and there can only be one. They can only be accessed from the vertex shader stage, and are readonly.
+
+### Fragment Outputs
+These correspond to the images attached to the framebuffer for the current pipeline, in the same order as they are given. They must be either scalar or vector types, and cannot be matrix or handle types. They are used to output data from the fragment stage, and can only be accessed in that stage, and are write-only. Despite the fact that the fragment output goes to image memory, they are given as scalars, and the fragment location is managed by the pipeline. They are declared as:
+
+```
+outputs
+{
+    vec4 outColor;
+    float outDepth;
+};
+```
+
+The above example declares that the fragment shader has two outputs: the first (index 0) being an image with vec4 texels called "outColor", and the second being an image with float texels called "outDepth".
+
+### Internals
+Internals are variables that can pass data between different shader stages. They must be value types, and cannot be arrays. They can be accessed in any shader stage function, but not in non-stage functions. They are write-only in the vertex stage, read-only in the fragment stage, and read-write in the other stages. They are declared as:
+
+```
+internals
+{
+    vec3 vfColor;
+    float vfDepth;
+    uint vfIndex;
+};
+```
+
+The above declares three internals: a vec3 called "vfColor", a float called "vfDepth", and an unsigned integer called "vfIndex".
+
+***Flat:*** SSL supports the `flat` qualifier, just like GLSL, which disables interpolation of the variable between fragments. In GLSL, all integer internals must be flat-qualified explicitly, but SSL does this implicitly - there is no need to manually put `flat` before each integer internal.
