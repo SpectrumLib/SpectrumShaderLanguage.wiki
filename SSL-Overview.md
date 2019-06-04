@@ -124,3 +124,22 @@ internals
 The above declares three internals: a vec3 called "vfColor", a float called "vfDepth", and an unsigned integer called "vfIndex".
 
 ***Flat:*** SSL supports the `flat` qualifier, just like GLSL, which disables interpolation of the variable between fragments. In GLSL, all integer internals must be flat-qualified explicitly, but SSL does this implicitly - there is no need to manually put `flat` before each integer internal.
+
+## Functions
+Non-stage functions are nearly identical to their counterparts in GLSL. They are functions that can be called by stage functions, or other non-stage functions, to perform a task. They support return values, and passing arguments using different access semantics. The special return type `void` means that the function does not return a value. 
+
+Their names must be unique from each other, and from built-in functions and variable names. Any function can be shared and called from one or more stage functions, as they are stateless and cannot directly access stage-specific variables.
+
+Their parameters can be passed in one of four ways, differentiated by putting an access qualifier before the type:
+
+* `` (no qualifier) - Pass the value by read-only reference (same as `in`).
+* `in` - Pass the value by read-only reference.
+* `out` - Pass the value by write-only reference. These arguments must be assigned to before the function exits.
+* `inout` - Pass the value by reference, allowing both reads and writes.
+
+A few examples:
+
+* `void do_nothing() { }` - A function that takes no arguments, returns no values, and does nothing.
+* `int get_five() { return 5; }` - A function that literally just returns the signed integer value 5.
+* `void set_five(out int value) { value = 5; }` - Similar to above, but sets the reference passed to a value of 5 instead of returning the value.
+* `float _dot(vec2 v1, vec2 v2) { return v1.x * v2.x + v1.y * v2.y; }` - A re-implementation of the built-in `dot` function for 2-component floating point vectors. Note that the function name is "_dot", as to not overlap with the built-in function.
