@@ -14,6 +14,7 @@ The header gives the magic number and version of the library that the file was g
 |:-:|:-:|---|
 | 0 | 4 | The magic number `SSLR`, encoded in ASCII, to check the file type. |
 | 4 | 3 | The `Major.Minor.Revision` version of the tool that generated the file, given in order as 8-bit integers. |
+| 7 | 3 | The `Major.Minor.Revision` version of the minimum SSL version of the shader source. |
 
 ### Shader Info
 
