@@ -8,7 +8,7 @@ Current version: **0.1.0**
 
 ### Header
 
-The header gives the magic number and version of the library that the file was generated with. It will always be 7 bytes to maintain backward compatibility with all versions.
+The header gives the magic number and version of the library that the file was generated with. It will always be 10 bytes to maintain backward compatibility with all versions.
 
 | Start Byte | Size | Description |
 |:-:|:-:|---|
